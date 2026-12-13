@@ -50,7 +50,11 @@ func (e *Events) onNewMember(s *discordgo.Session, memberJoinEvent *discordgo.Gu
 	e.bot.SendLog(msg.LogNewMember, fmt.Sprintf("User %s joined the server", userNick))
 }
 func (e *Events) onMemberLeave(s *discordgo.Session, memberLeaveEvent *discordgo.GuildMemberRemove) {
-	e.bot.SendLog(msg.LogMemberLeave, fmt.Sprintf("User %s left the server", memberLeaveEvent.User.Username))
+	if memberLeaveEvent.Member == nil || memberLeaveEvent.Member.User == nil {
+		e.bot.SendLog(msg.LogMemberLeave, fmt.Sprintf("A user left the server - could not fetch username."))
+		return
+	}
+	e.bot.SendLog(msg.LogMemberLeave, fmt.Sprintf("User %s left the server", memberLeaveEvent.Member.User.Username))
 }
 
 func (e *Events) onMessageSent(s *discordgo.Session, m *discordgo.MessageCreate) {
