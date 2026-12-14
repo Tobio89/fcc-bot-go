@@ -582,7 +582,7 @@ func (c *Commands) DeleteMultipleMessages(eraseFromStartingPostID, eraseUntilPos
 	}
 	messageIDs := []string{}
 
-	for i := len(messages) - 1; i > 0; i-- {
+	for i := len(messages) - 1; i >= 0; i-- {
 		m := messages[i]
 		messageIDs = append(messageIDs, m.ID)
 		if m.ID == eraseUntilPostID {
